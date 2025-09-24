@@ -1,0 +1,50 @@
+services:
+    laravel:
+        build:
+            context: ..
+            dockerfile: .docker/php/Dockerfile
+            target: development
+        container_name: em-php
+        restart: unless-stopped
+        depends_on:
+            - mysql
+        ports:
+            - "80:80"
+        develop:
+            watch:
+                -   action: sync
+                    path: ../
+                    target: /app
+                    ignore:
+                        - vendor/
+                        - node_modules/
+
+    mysql:
+        image: mysql:latest
+        container_name: em-mysql
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+            MYSQL_DATABASE: ${DB_DATABASE}
+            MYSQL_USER: ${DB_USERNAME}
+            MYSQL_PASSWORD: ${DB_PASSWORD}
+        volumes:
+            - db_data:/var/lib/mysql
+
+    phpmyadmin:
+        container_name: em-phpmyadmin
+        image: phpmyadmin
+        restart: unless-stopped
+        environment:
+            - PMA_ARBITRARY=1
+            - PMA_HOST=${DB_HOST}
+            - PMA_USER=${DB_USERNAME}
+            - PMA_PASSWORD=${DB_PASSWORD}
+        depends_on:
+            - mysql
+        ports:
+            - "8080:80"
+
+volumes:
+    db_data:
+
