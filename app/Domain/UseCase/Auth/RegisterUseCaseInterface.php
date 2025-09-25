@@ -4,8 +4,8 @@ namespace App\Domain\UseCase\Auth;
 
 use App\Domain\Dto\LoginResultDto;
 use App\Domain\Entities\User\User;
-use App\Domain\Exceptions\InvalidCredentialsException;
-use App\Domain\Exceptions\UserNotFoundException;
+use App\Domain\Exceptions\Auth\InvalidCredentialsException;
+use App\Domain\Exceptions\User\UserNotFoundException;
 
 interface RegisterUseCaseInterface
 {

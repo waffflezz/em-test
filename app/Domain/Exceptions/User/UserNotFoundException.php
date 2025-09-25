@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Domain\Exceptions;
+namespace App\Domain\Exceptions\User;
 
 use App\Domain\Exceptions\DomainException;
 

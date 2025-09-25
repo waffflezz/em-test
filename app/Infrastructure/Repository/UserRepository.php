@@ -3,8 +3,8 @@
 namespace App\Infrastructure\Repository;
 
 use App\Domain\Entities\User\User;
-use App\Domain\Exceptions\InvalidTokenException;
-use App\Domain\Exceptions\UserNotFoundException;
+use App\Domain\Exceptions\Auth\InvalidTokenException;
+use App\Domain\Exceptions\User\UserNotFoundException;
 use App\Domain\UseCase\User\UserRepositoryInterface;
 use App\Models\UserModel;
 use Laravel\Sanctum\PersonalAccessToken;

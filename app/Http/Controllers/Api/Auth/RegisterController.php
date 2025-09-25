@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api\Auth;
 
-use App\Domain\Exceptions\InvalidCredentialsException;
-use App\Domain\Exceptions\UserNotFoundException;
+use App\Domain\Exceptions\Auth\InvalidCredentialsException;
+use App\Domain\Exceptions\User\UserNotFoundException;
 use App\Domain\UseCase\Auth\RegisterUseCaseInterface;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
