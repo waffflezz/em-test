@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Domain\Entities\User\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -47,5 +47,19 @@ class UserModel extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function toDomain(): User
+    {
+        return new User(
+            $this->id,
+            $this->name,
+            $this->email,
+            $this->email_verified_at,
+            $this->password,
+            $this->remember_token,
+            $this->created_at,
+            $this->updated_at
+        );
     }
 }
