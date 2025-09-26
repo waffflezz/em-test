@@ -1,13 +1,14 @@
 <?php
 
-namespace App\Http\Resources;
+namespace App\Http\Resources\User;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class LoginUserResource extends JsonResource
+class UserResource extends JsonResource
 {
     public static $wrap = null;
+
     /**
      * Transform the resource into an array.
      *
@@ -16,9 +17,9 @@ class LoginUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'accessToken' => $this->token,
-            'tokenType' => 'Bearer',
-            'user' => new UserResource($this->user),
+            'id' => $this->getId(),
+            'name' => $this->getName(),
+            'email' => $this->getEmail()
         ];
     }
 }

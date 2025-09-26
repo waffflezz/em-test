@@ -6,10 +6,10 @@ use App\Domain\Exceptions\Auth\InvalidCredentialsException;
 use App\Domain\Exceptions\User\UserNotFoundException;
 use App\Domain\UseCase\Auth\RegisterUseCaseInterface;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\LoginRequest;
-use App\Http\Requests\RegisterRequest;
-use App\Http\Resources\LoginUserResource;
-use App\Http\Resources\UserResource;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
+use App\Http\Resources\Auth\LoginUserResource;
+use App\Http\Resources\User\UserResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 
@@ -55,11 +55,5 @@ class RegisterController extends Controller
         return response()->json([
             'message' => 'Logged out successfully'
         ]);
-    }
-
-    public function loginCheck(): UserResource
-    {
-        $user = Auth::user();
-        return new UserResource($user);
     }
 }

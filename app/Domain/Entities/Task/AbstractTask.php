@@ -9,6 +9,7 @@ abstract class AbstractTask
         private string $title,
         private ?string $description,
         private TaskStatus $status,
+        private int $userId,
     ) {}
 
     public function getId(): int
@@ -44,5 +45,15 @@ abstract class AbstractTask
     public function setStatus(TaskStatus $status): void
     {
         $this->status = $status;
+    }
+
+    public function getUserId(): int
+    {
+        return $this->userId;
+    }
+
+    public function setUserId(int $userId): void
+    {
+        $this->userId = $userId;
     }
 }

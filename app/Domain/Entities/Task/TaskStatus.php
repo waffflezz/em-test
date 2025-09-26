@@ -2,9 +2,9 @@
 
 namespace App\Domain\Entities\Task;
 
-enum TaskStatus
+enum TaskStatus: int
 {
-    case Todo;
-    case InProgress;
-    case Done;
+    case Todo = 0;
+    case InProgress = 1;
+    case Done = 2;
 }

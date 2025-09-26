@@ -7,5 +7,6 @@ use App\Domain\Entities\Task\TaskStatus;
 
 abstract class TaskFactory
 {
-    abstract public function create(string $title, string $description, TaskStatus $taskStatus): AbstractTask;
+    abstract public static function create(string $title, string $description, TaskStatus $taskStatus, int $userId): AbstractTask;
+    abstract public static function reconstitute(int $id, string $title, string $description, TaskStatus $taskStatus, int $userId): AbstractTask;
 }

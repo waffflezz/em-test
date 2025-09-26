@@ -8,14 +8,25 @@ use App\Domain\Entities\Task\TaskStatus;
 
 class DefaultTaskFactory extends TaskFactory
 {
-
-    public function create(string $title, ?string $description, ?TaskStatus $taskStatus): AbstractTask
+    public static function create(string $title, ?string $description, ?TaskStatus $taskStatus, int $userId): AbstractTask
     {
         return new Task(
             null,
             $title,
             $description ?? null,
             $taskStatus ?? TaskStatus::Todo,
+            $userId,
+        );
+    }
+
+    public static function reconstitute(int $id, string $title, ?string $description, ?TaskStatus $taskStatus, int $userId): AbstractTask
+    {
+        return new Task(
+            $id,
+            $title,
+            $description ?? null,
+            $taskStatus ?? TaskStatus::Todo,
+            $userId,
         );
     }
 }
