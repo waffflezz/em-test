@@ -134,7 +134,7 @@ paths:
         '200':
           description: Успешный выход
 
-  /task:
+  /tasks:
     get:
       summary: Получить список задач
       tags: [Tasks]
@@ -182,7 +182,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Task'
 
-  /task/{id}:
+  /tasks/{id}:
     get:
       summary: Получить задачу по ID
       tags: [Tasks]

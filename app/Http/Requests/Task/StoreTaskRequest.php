@@ -18,8 +18,7 @@ class StoreTaskRequest extends FormRequest
         return [
             'title' => ['required', 'filled', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string', 'max:1000'],
-            'status' => ['sometimes', 'nullable', Rule::enum(TaskStatus::class)],
-            'user_id' => ['required', 'filled', 'exists:users,id'],
+            'status' => ['sometimes', 'nullable', Rule::enum(TaskStatus::class)]
         ];
     }
 }

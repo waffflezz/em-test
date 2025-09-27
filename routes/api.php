@@ -10,9 +10,9 @@ Route::controller(RegisterController::class)->group(function () {
     Route::get('/login/check', 'loginCheck')->middleware('auth:sanctum');
     Route::post('/login', 'login');
 
-    Route::post('/logout', 'logout');
+    Route::post('/logout', 'logout')->middleware('auth:sanctum');
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('task', TaskController::class);
+    Route::apiResource('tasks', TaskController::class);
 });

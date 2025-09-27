@@ -3,7 +3,6 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -14,10 +13,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->redirectGuestsTo(function () {
+            return null;
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->renderable(function (\App\Domain\Exceptions\DomainException $exception, Request $request) {
+        $exceptions->renderable(function (\App\Domain\Exceptions\DomainException $exception) {
             $response = [
                 'message' => $exception->getMessage(),
             ];
@@ -33,5 +34,9 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return response()->json($response, $exception->getCode());
+        });
+
+        $exceptions->shouldRenderJsonWhen(function () {
+            return true;
         });
     })->create();
